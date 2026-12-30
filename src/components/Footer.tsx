@@ -4,7 +4,7 @@ import { useClipboard } from '@/hooks/useClipboard';
 import type { AppRoute } from '@/components/Header';
 
 interface FooterProps {
-  onNavigate: (route: AppRoute) => void;
+  onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
 export function Footer({ onNavigate }: FooterProps) {
@@ -14,9 +14,10 @@ export function Footer({ onNavigate }: FooterProps) {
   const handleRoute = (
     event: React.MouseEvent<HTMLAnchorElement>,
     route: AppRoute,
+    hash?: string,
   ) => {
     event.preventDefault();
-    onNavigate(route);
+    onNavigate(route, hash);
   };
 
   return (
@@ -54,6 +55,13 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               <span>Google Play</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => handleRoute(e, '/', '#faq')}
+              className="inline-flex min-h-[44px] items-center text-(--ink-secondary) transition-colors hover:text-(--ink-primary)"
+            >
+              FAQ
             </a>
             <a
               href="/privacy"

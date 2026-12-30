@@ -341,3 +341,54 @@ export const APP_SCREENSHOTS: readonly AppScreenshotItem[] = [
     height: 2256,
   },
 ];
+
+export interface FaqItem {
+  readonly id: string;
+  readonly question: string;
+  readonly answer: string;
+  readonly linkRoute?: '/privacy' | '/delete-account';
+  readonly linkLabel?: string;
+}
+
+export const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    id: 'offline-mode',
+    question: 'Does Sthiti work without an internet connection?',
+    answer:
+      'Yes. Your accounts, transactions, budgets, goals, debts, and receipt photos are stored locally in an on-device Room SQLite database running in WAL mode. You can log entries, review charts, and export files offline. An internet connection is needed only if you turn on optional Google cloud backups.',
+  },
+  {
+    id: 'fx-rates',
+    question: 'How do offline currency rates work across the ten currencies?',
+    answer:
+      'Sthiti ships with built-in exchange rates for BDT, USD, EUR, GBP, INR, CAD, AUD, JPY, SGD, and AED so conversions and cross-currency transfers work offline. You can edit any exchange rate manually in Vault whenever you want to match your bank or card rate.',
+  },
+  {
+    id: 'cloud-backups',
+    question: 'What is stored in Google cloud backups, and where?',
+    answer:
+      'When you sign in with Google, Sthiti can store up to 10 rolling gzip-compressed JSON ledger snapshots (each 900 KiB or smaller, verified with a SHA-256 checksum) in Cloud Firestore region asia-south1 under /users/{uid}/backups/{backupId}. Receipt photos stay inside local app storage and are never uploaded.',
+    linkRoute: '/privacy',
+    linkLabel: 'Read the full privacy policy',
+  },
+  {
+    id: 'biometric-lock',
+    question: 'How does the biometric lock protect my ledger?',
+    answer:
+      'App Lock delegates authentication to Android BiometricPrompt and your device screen lock. Sthiti never reads, receives, or stores raw fingerprint or face data. While active, FLAG_SECURE blocks screenshots and hides ledger details from the Android recent-apps switcher.',
+  },
+  {
+    id: 'export-portability',
+    question: 'Can I export or move my data out of Sthiti?',
+    answer:
+      'Yes. From Vault, you can export your full ledger offline as structured JSON or RFC-4180 CSV and re-import it later without signing in to a cloud account. You keep full control over where those backup files are stored.',
+  },
+  {
+    id: 'account-deletion',
+    question: 'How do I delete my account and cloud backups?',
+    answer:
+      'Inside Sthiti, open Vault, go to Backup and Export, select Cloud Backup, tap Delete Account and Cloud Data, and confirm by re-authenticating with Google. Your Firebase account and every Firestore snapshot are deleted right away. If you uninstalled the app, email iktidarsanglap01@gmail.com from the signed-in Google account and we will remove it within 7 days.',
+    linkRoute: '/delete-account',
+    linkLabel: 'View full account deletion steps',
+  },
+];

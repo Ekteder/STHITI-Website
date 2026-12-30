@@ -46,7 +46,7 @@
       "destination": "/delete-account/index.html"
     },
     {
-      "source": "/((?!app-ads\\.txt$|robots\\.txt$|sitemap\\.xml$|site\\.webmanifest$|privacy(?:/.*)?$|delete-account(?:/.*)?$|assets/.*|images/.*|favicon(?:\\.ico|-\\d+x\\d+\\.png)$|icon-\\d+x\\d+\\.png$|apple-touch-icon-\\d+x\\d+\\.png$|og-card-\\d+x\\d+\\.png$).*)",
+      "source": "/((?!app-ads\\.txt$|robots\\.txt$|sitemap\\.xml$|site\\.webmanifest$|legal-theme\\.js$|privacy(?:/.*)?$|delete-account(?:/.*)?$|assets/.*|images/.*|favicon(?:\\.ico|-\\d+x\\d+\\.png)$|icon-\\d+x\\d+\\.png$|apple-touch-icon-\\d+x\\d+\\.png$|og-card-\\d+x\\d+\\.png$).*)",
       "destination": "/index.html"
     }
   ]

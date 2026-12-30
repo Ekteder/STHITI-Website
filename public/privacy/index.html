@@ -11,6 +11,7 @@
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070709" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+    <script src="/legal-theme.js"></script>
     <link rel="canonical" href="https://sthiti-app.vercel.app/privacy" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -38,8 +39,36 @@
         --font-bengali: 'Noto Sans Bengali', 'Inter', sans-serif;
       }
 
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg-canvas: #070709;
+        --bg-surface: #111115;
+        --bg-elevated: #1a1a21;
+        --hairline: rgba(255, 255, 255, 0.09);
+        --hairline-solid: #2a2c34;
+        --ink-primary: #f4f4f6;
+        --ink-secondary: #8e9099;
+        --accent: #22c55e;
+        --focus-ring: #22c55e;
+        --control-border: #6b7080;
+      }
+
+      :root[data-theme='light'] {
+        color-scheme: light;
+        --bg-canvas: #f7f7f5;
+        --bg-surface: #ffffff;
+        --bg-elevated: #efefed;
+        --hairline: #dadad6;
+        --hairline-solid: #dadad6;
+        --ink-primary: #111113;
+        --ink-secondary: #6b6b72;
+        --accent: #166534;
+        --focus-ring: #166534;
+        --control-border: #84848b;
+      }
+
       @media (prefers-color-scheme: light) {
-        :root {
+        :root:not([data-theme='dark']) {
           --bg-canvas: #f7f7f5;
           --bg-surface: #ffffff;
           --bg-elevated: #efefed;
@@ -49,7 +78,25 @@
           --ink-secondary: #6b6b72;
           --accent: #166534;
           --focus-ring: #166534;
+          --control-border: #84848b;
         }
+      }
+
+      .theme-toggle {
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 9999px;
+        border: 1px solid var(--control-border, #6b7080);
+        background: var(--bg-surface);
+        color: var(--ink-primary);
+        font: inherit;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-elevated);
       }
 
       *,
@@ -371,6 +418,14 @@
           <a href="/">Home</a>
           <a href="/privacy" aria-current="page">Privacy</a>
           <a href="/delete-account">Delete account</a>
+          <button
+            type="button"
+            id="legal-theme-toggle"
+            class="theme-toggle"
+            hidden
+          >
+            Paper
+          </button>
         </nav>
       </div>
     </header>

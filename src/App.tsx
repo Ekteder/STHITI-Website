@@ -7,6 +7,7 @@ import { InteractivePhonePreview } from '@/components/InteractivePhonePreview';
 import { FeatureArchitecture } from '@/components/FeatureArchitecture';
 import { ScreenshotsGallery } from '@/components/ScreenshotsGallery';
 import { TrustStrip } from '@/components/TrustStrip';
+import { FaqSection } from '@/components/FaqSection';
 import { DownloadBanner } from '@/components/DownloadBanner';
 import { Footer } from '@/components/Footer';
 import { PrivacyPolicyView } from '@/components/PrivacyPolicyView';
@@ -296,6 +297,7 @@ export function App() {
             <FeatureArchitecture />
             <ScreenshotsGallery pageTheme={theme} />
             <TrustStrip onNavigate={handleNavigate} />
+            <FaqSection onNavigate={handleNavigate} />
             <DownloadBanner onNavigate={handleNavigate} />
           </>
         )}

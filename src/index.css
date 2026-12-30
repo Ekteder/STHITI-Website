@@ -264,6 +264,49 @@ dialog::backdrop {
   backdrop-filter: blur(8px);
 }
 
+/* Native <details> FAQ accordion */
+.faq-summary {
+  list-style: none;
+}
+
+.faq-summary::-webkit-details-marker,
+.faq-summary::marker {
+  display: none;
+  content: '';
+}
+
+.faq-chevron {
+  rotate: -90deg;
+}
+
+.faq-item[open] > .faq-summary .faq-chevron {
+  rotate: 0deg;
+}
+
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-chevron {
+    transition: rotate 200ms var(--ease-ui);
+  }
+
+  .faq-item::details-content {
+    transition:
+      block-size 240ms var(--ease-ui),
+      content-visibility 240ms var(--ease-ui),
+      display 240ms var(--ease-ui);
+    transition-behavior: allow-discrete;
+  }
+}
+
 [data-theme='light'] dialog::backdrop {
   background: rgba(17, 17, 19, 0.72);
 }
