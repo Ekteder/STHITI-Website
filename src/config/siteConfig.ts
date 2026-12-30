@@ -54,7 +54,7 @@ export const siteConfig: SiteConfig = {
   minAndroidVersion: 'Android 8.0+ (API 26-36)',
   supportEmail: normalizeEmail(
     import.meta.env.VITE_SUPPORT_EMAIL,
-    'iktidarsanglap01@gmail.com',
+    'hello@ekteder.dev',
   ),
   siteUrl: normalizeHttpsUrl(
     import.meta.env.VITE_SITE_URL,

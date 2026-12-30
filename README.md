@@ -30,7 +30,7 @@ Copy `.env.example` to `.env` to override default URLs or contact metadata:
 
 - `VITE_SITE_URL` (default: `https://sthiti-app.vercel.app`)
 - `VITE_PLAY_STORE_URL` (default: `https://play.google.com/store/apps/details?id=com.tapstudio.sthiti`)
-- `VITE_SUPPORT_EMAIL` (default: `iktidarsanglap01@gmail.com`)
+- `VITE_SUPPORT_EMAIL` (default: `hello@ekteder.dev`)
 
 ## Routes and compliance files
 

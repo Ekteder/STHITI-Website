@@ -387,7 +387,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'account-deletion',
     question: 'How do I delete my account and cloud backups?',
     answer:
-      'Inside Sthiti, open Vault, go to Backup and Export, select Cloud Backup, tap Delete Account and Cloud Data, and confirm by re-authenticating with Google. Your Firebase account and every Firestore snapshot are deleted right away. If you uninstalled the app, email iktidarsanglap01@gmail.com from the signed-in Google account and we will remove it within 7 days.',
+      'Inside Sthiti, open Vault, go to Backup and Export, select Cloud Backup, tap Delete Account and Cloud Data, and confirm by re-authenticating with Google. Your Firebase account and every Firestore snapshot are deleted right away. If you uninstalled the app, email hello@ekteder.dev from the signed-in Google account and we will remove it within 7 days.',
     linkRoute: '/delete-account',
     linkLabel: 'View full account deletion steps',
   },
