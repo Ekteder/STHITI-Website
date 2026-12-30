@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sthiti · স্থিতি | Private offline money ledger for Android</title>
+    <meta
+      name="description"
+      content="Track daily expenses, Sat-Fri budgets, and ten currencies offline on Android. Room SQLite storage, biometric lock, and optional encrypted Google cloud backups."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://sthiti-app.vercel.app/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sthiti · স্থিতি" />
+    <meta property="og:url" content="https://sthiti-app.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Sthiti · স্থিতি: Private offline money ledger"
+    />
+    <meta
+      property="og:description"
+      content="Offline Android money ledger with quick arithmetic entry, Sat-Fri budgets, 10 currencies, biometric lock, and optional encrypted Google cloud backups."
+    />
+    <meta
+      property="og:image"
+      content="https://sthiti-app.vercel.app/og-card-1200x630.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Sthiti · স্থিতি: Private offline money ledger"
+    />
+    <meta
+      name="twitter:description"
+      content="On-device money ledger for Android 8.0+ with zero ads, zero analytics in v1.0, and full JSON or CSV export."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sthiti-app.vercel.app/og-card-1200x630.png"
+    />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon-180x180.png"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Google Fonts: Inter & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Synchronous theme initialization to prevent FOUC -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sthiti-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          document.documentElement.dataset.theme = theme;
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) {
+            schemeMeta.setAttribute(
+              'content',
+              theme === 'light' ? 'light dark' : 'dark light'
+            );
+          }
+          var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute(
+              'content',
+              theme === 'light' ? '#F7F7F5' : '#070709'
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Static Schema.org MobileApplication JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Sthiti · স্থিতি",
+        "alternateName": "Sthiti",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Android 8.0+ (API 26-36)",
+        "softwareVersion": "1.0.0",
+        "identifier": "com.tapstudio.sthiti",
+        "description": "Private offline money ledger for Android with quick arithmetic entry, Sat-Fri budgets, 10 currencies, biometric lock, and optional encrypted Google cloud backups.",
+        "image": "https://sthiti-app.vercel.app/images/feature-graphic-1024x500.png",
+        "url": "https://sthiti-app.vercel.app/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.tapstudio.sthiti",
+        "screenshot": [
+          "https://sthiti-app.vercel.app/images/screenshots/02-overview-dark.webp",
+          "https://sthiti-app.vercel.app/images/screenshots/03-quick-entry-dark.webp",
+          "https://sthiti-app.vercel.app/images/screenshots/04-ledger-dark.webp",
+          "https://sthiti-app.vercel.app/images/screenshots/06-plan-charts-dark.webp",
+          "https://sthiti-app.vercel.app/images/screenshots/10-overview-light.webp"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Ekteder"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Ekteder"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
